@@ -11,65 +11,9 @@ from .models import *
 # Create your views here.
 
 def root(request):
-    return redirect(crud_view)
-    #if not request.user.is_authenticated:
-    #    return redirect(login_view)
-    #return redirect(painel)
-
-def crud_view(request):
-    avisos = Aviso.objects.all()
-    return render(request, "crud.html", {"avisos" : avisos})
-
-def crud_create(request):
-    if request.method == 'POST':
-        Aviso.objects.create(
-            titulo_aviso=request.POST['titulo_aviso'],
-            descricao=request.POST['descricao'],
-            tipo_destinatario=request.POST['tipo_destinatario']
-        )
-    return redirect(crud_view)
-
-@require_POST
-def crud_delete(request, id_aviso):
-    try:
-        aviso = Aviso.objects.get(id_aviso=id_aviso)
-        aviso.delete()
-
-        return JsonResponse({'success': True})
-
-    except Aviso.DoesNotExist:
-        return JsonResponse({'success': False, 'error': 'Aviso não encontrado.'}, status=404)
-
-@require_POST
-def crud_update(request, id_aviso):
-    try:
-        aviso = Aviso.objects.get(id_aviso=id_aviso)
-
-        titulo = request.POST.get("titulo_aviso_upd")
-        descricao = request.POST.get("descricao_upd")
-        tipo_destinatario = request.POST.get("tipo_destinatario_upd")
-
-        if not titulo or not descricao or not tipo_destinatario:
-            return JsonResponse({
-                'success': False,
-                'error': 'Preencha todos os campos.'
-            }, status=400)
-
-        aviso.titulo_aviso = titulo
-        aviso.descricao = descricao
-        aviso.tipo_destinatario = tipo_destinatario
-        aviso.save()
-
-        return JsonResponse({
-            'success': True
-        })
-
-    except Aviso.DoesNotExist:
-        return JsonResponse({
-            'success': False,
-            'error': 'Aviso não encontrado.'
-        }, status=404)
-
+    if not request.user.is_authenticated:
+        return redirect(login_view)
+    return redirect(painel)
 
 def register_view(request):
     #User = get_user_model()

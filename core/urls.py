@@ -10,9 +10,5 @@ urlpatterns = [
 
     path("painel", painel, name="painel"),
 
-    path("crud", crud_view, name="crud"),
-    path("crud/create", crud_create),
-    path("crud/delete/<int:id_aviso>", crud_delete),
-    path("crud/update/<int:id_aviso>", crud_update),
-    
+    #path("crud/update/<int:id_aviso>", crud_update),
 ]
