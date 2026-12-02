@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse, JsonResponse
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
@@ -13,9 +13,12 @@ from .models import *
 def root(request):
     if not request.user.is_authenticated:
         return redirect(login_view)
-    return redirect(painel)
+    return redirect(painel_root)
 
-def register_view(request):
+def register_root_view(requset):
+    return redirect(register1_view)
+
+def register1_view(request):
     #User = get_user_model()
 
     #name = request.POST.get("name")
@@ -32,7 +35,10 @@ def register_view(request):
     #   password=make_password(),
     #)
 
-    return render(request, 'user/register.html')
+    return render(request, 'user/register_1.html')
+
+def register2_view(request):
+    return render(request, 'user/register_2.html')
 
 def login_view(request):
     if request.method == "POST":
@@ -43,7 +49,7 @@ def login_view(request):
 
         if user is not None:
             login(request, user)
-            return redirect(painel)
+            return redirect(painel_root)
 
     return render(request, "user/login.html")
 
@@ -53,5 +59,99 @@ def logout_view(request):
     return redirect(root)
 
 @login_required
-def painel(request):
-    return render(request, "panels/base.html")
+def painel_root(request):
+    if request.user:
+        return redirect(crud)
+
+@login_required
+def painel_aluno(request):
+
+    context = {
+            'tipo_usuario': 'ALUNO'
+        }
+
+    return render(request, "panels/aluno/inicio.html", context)
+
+@login_required
+def painel_avisos_aluno(request):
+    avisos = Aviso.objects.all()
+
+    context = {
+        'tipo_usuario': 'ALUNO',
+        'avisos': avisos
+    }
+
+    return render(request, "panels/aluno/aviso.html", context)
+
+@login_required
+def painel_motorista(request):
+    context = {
+        'tipo_usuario': 'MOTORISTA'
+    }
+
+    return render(request, "panels/motorista/inicio.html", context)
+
+@login_required
+def crud(request):
+    return render(request, "panels/crud.html")
+
+@login_required
+def painel_avisos_motorista(request):
+    avisos = Aviso.objects.all()
+
+    context = {
+        'tipo_usuario': 'MOTORISTA',
+        'avisos': avisos
+    }
+
+    return render(request, "panels/motorista/aviso.html", context)
+
+@login_required
+def aviso_delete(request, id_aviso):
+    if request.method != 'POST':
+        return redirect(acesso_negado)
+
+    aviso = get_object_or_404(Aviso, id_aviso=id_aviso)
+    aviso.delete()
+
+    return redirect('avisos_motorista')
+
+@login_required
+def aviso_update(request, id_aviso):
+    if request.method != 'POST':
+        return redirect(acesso_negado)
+
+    aviso = get_object_or_404(Aviso, id_aviso=id_aviso)
+
+    aviso.tipo_aviso = request.POST.get('tipo_aviso')
+    aviso.descricao = request.POST.get('descricao')
+    aviso.titulo_aviso = request.POST.get('titulo_aviso')
+    aviso.tipo_destinatario = request.POST.get('tipo_destinatario')
+
+    aviso.save()
+
+    return redirect('avisos_motorista')
+
+@login_required
+def aviso_create(request):
+    if request.method != 'POST':
+        return redirect(acesso_negado)
+
+    tipo_aviso = request.POST.get('tipo_aviso')
+    descricao = request.POST.get('descricao')
+    titulo_aviso = request.POST.get('titulo_aviso')
+    tipo_destinatario = request.POST.get('tipo_destinatario')
+
+    Aviso.objects.create(
+        tipo_aviso=tipo_aviso,
+        titulo_aviso=titulo_aviso,
+        descricao=descricao,
+        tipo_destinatario=tipo_destinatario,
+        autor=request.user.username
+    )
+
+    return redirect('avisos_motorista')
+
+
+def acesso_negado(request):
+    return render(request, '403.html', status=403)

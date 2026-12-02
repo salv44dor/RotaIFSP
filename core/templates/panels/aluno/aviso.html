@@ -1,0 +1,158 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block header %}
+    {% include "header.html" %}
+{% endblock header %}
+
+{% block content %}
+
+    {% include "sidebar.html" %}
+
+    <div class="container-fluid d-flex flex-column align-items-stretch rounded">
+
+        
+        <div class="ms-4 mt-3">
+            <h1 style="font-size: 26px;">Avisos</h1>
+            <h3 class="text-secondary" style="font-size: 18px; font-weight: 400;">
+                Fique por dentro das novidades do transporte.
+            </h3>
+        </div>
+
+        
+        <div class="w-100 d-flex flex-column align-items-stretch gap-2 px-3 mt-4 overflow-y-auto ">
+
+            {% for aviso in avisos %}
+
+                <div class="w-100 d-flex">
+                    <div class="w-100 d-flex flex-column flex-md-row justify-content-between align-items-start gap-3 shadow-sm px-3 py-3"
+                            role="button"
+                            data-bs-toggle="modal"
+                            data-bs-target="#meuModal"
+
+                            data-titulo="{{ aviso.titulo_aviso }}"
+                            data-descricao="{{ aviso.descricao }}"
+                            data-autor="{{ aviso.autor }}"
+                            data-data="{{ aviso.data_criacao|date:'d/m/Y' }}"
+                            data-tipo="{{ aviso.tipo_aviso }}"
+
+                            style="border-radius: 20px; position: relative;">
+                        
+                        <div class="d-flex gap-3 align-items-start flex-grow-1" style="min-width: 0;">
+
+                            {% if aviso.tipo_aviso == "INFORMACAO" %}
+                                <img
+                                    src="{% static 'img/aviso_info.png' %}"
+                                    alt="Imagem do aviso"
+                                    width="80"
+                                    height="80"
+                                    loading="lazy"
+                                    style="object-fit: cover; flex-shrink: 0;"
+                                >
+                            {% else %}
+                                {% if aviso.tipo_aviso == "EVENTO" %}
+                                    <img
+                                        src="{% static 'img/aviso_evento.png' %}"
+                                        alt="Imagem do aviso"
+                                        width="80"
+                                        height="80"
+                                        loading="lazy"
+                                        style="object-fit: cover; flex-shrink: 0;"
+                                    >
+                                {% else %}
+                                    {% if aviso.tipo_aviso == "EMERGENCIA" %}
+                                        <img
+                                            src="{% static 'img/aviso_urgente.png' %}"
+                                            width="80"
+                                            height="80"
+                                            loading="lazy"
+                                            style="object-fit: cover; flex-shrink: 0;"
+                                        > 
+                                    {% endif %}
+                                {% endif %}
+                            {% endif %}
+
+                            <div class="d-flex flex-column mt-2" style="min-width: 0;">
+
+                                <h2 style="font-size: 21px;" class="text-break mb-2">
+                                    {{ aviso.titulo_aviso|truncatechars:60 }}
+                                </h2>
+
+                                <p class="text-break fs-6 mb-0">
+                                    {{ aviso.descricao|truncatechars:150 }}
+                                </p>
+
+                            </div>
+                        </div>
+
+                        
+                        <div class="flex-shrink-0" style="min-width: 100px;">
+
+                            <p class="text-secondary mb-2">
+                                {{ aviso.data_criacao|date:"d/m/Y" }}
+                            </p>
+
+                            <p class="text-secondary mb-0">
+                                {{ aviso.autor }}
+                            </p>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            {% empty %}
+
+                <div class="w-100 d-flex justify-content-center align-items-center py-5">
+                    <p class="text-secondary text-center mb-0">
+                        Tudo tranquilo por aqui! Nenhum aviso novo para mostrar. Aproveite o dia!
+                    </p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+    </div>
+
+    <div class="modal fade" id="meuModal" tabindex="-1"
+        aria-labelledby="meuModalLabel" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+
+                <div class="modal-header py-0">
+                    <div class="d-flex justify-content-center align-items-center mt-3 p-0">
+                        <img
+                            src="{% static 'img/aviso_info.png' %}"
+                            data-info="{% static 'img/aviso_info.png' %}"
+                            data-evento="{% static 'img/aviso_evento.png' %}"
+                            data-emergencia="{% static 'img/aviso_urgente.png' %}"
+                            width="40"
+                            height="40"
+                            id="modalImagem"
+                        >
+                        <h5 class="modal-title mb-2" id="modalTitulo"></h5>
+                    </div>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <p id="modalDescricao"></p>
+                    <hr>
+
+                    <p>Autor: <strong id="modalAutor"></strong></p>
+                    <p>Publicado em: <strong id="modalData"></strong></p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+{% endblock content %}
+
+{% block js %}
+<script src="{% static 'js/aviso_aluno.js' %}"></script>
+{% endblock js %}
+

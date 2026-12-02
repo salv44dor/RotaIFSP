@@ -1,0 +1,328 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block header %}
+    {% include "header.html" %}
+{% endblock header %}
+
+{% block content %}
+
+    {% include "sidebar.html" %}
+
+    <div class="container-fluid d-flex flex-column align-items-stretch p-3" style="min-height: 0; overflow: hidden;">
+            
+        <div class="mb-3 flex-shrink-0">
+            <h3 class="text-center">Gerenciamento de avisos</h3>
+        </div>
+
+        <div class="container-fluid px-0 border rounded-3 table-responsive w-100 overflow-y-auto" style="flex: 1; min-height: 0;">
+            <table class="table table-striped mb-0" style="table-layout: fixed; min-width: 900px;">
+                <colgroup>
+                    <col style="width: 10%">
+                    <col style="width: 25%">
+                    <col style="width: 20%">
+                    <col style="width: 15%">
+                    <col style="width: 15%">
+                    <col style="width: 15%">
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th scope="col">Tipo</th>
+                        <th scope="col">Título</th>
+                        <th scope="col">Autor</th>
+                        <th scope="col">Data de criação</th>
+                        <th scope="col" class="text-center">Destinado à</th>
+                        <th scope="col" class="text-center">Ação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for aviso in avisos %}
+                        <tr>
+                            <th scope="row">
+                                {% if aviso.tipo_aviso == "INFORMACAO" %}
+                                    <img
+                                        src="{% static 'img/aviso_info.png' %}"
+                                        alt="Imagem do aviso"
+                                        width="80"
+                                        height="80"
+                                        loading="lazy"
+                                        style="object-fit: cover; flex-shrink: 0;"
+                                    >
+                                {% else %}
+                                    {% if aviso.tipo_aviso == "EVENTO" %}
+                                        <img
+                                            src="{% static 'img/aviso_evento.png' %}"
+                                            alt="Imagem do aviso"
+                                            width="80"
+                                            height="80"
+                                            loading="lazy"
+                                            style="object-fit: cover; flex-shrink: 0;"
+                                        >
+                                    {% else %}
+                                        {% if aviso.tipo_aviso == "EMERGENCIA" %}
+                                            <img
+                                                src="{% static 'img/aviso_urgente.png' %}"
+                                                width="80"
+                                                height="80"
+                                                loading="lazy"
+                                                style="object-fit: cover; flex-shrink: 0;"
+                                            > 
+                                        {% endif %}
+                                    {% endif %}
+                                {% endif %}
+                            </th>
+                            <td>{{ aviso.titulo_aviso }}</td>
+                            <td>{{ aviso.autor }}</td>
+                            <td>{{ aviso.data_criacao|date:"d \d\e F \d\e Y \à\s H:i" }}</td>
+                            <td class="text-center">{{ aviso.tipo_destinatario }}</td>
+                            <td class="text-center text-nowrap">
+                                <button
+                                    type="button"
+                                    class="btn a-btn-silent"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#modalEdit"
+                                    data-id="{{ aviso.id_aviso }}"
+                                    data-titulo="{{ aviso.titulo_aviso }}"
+                                    data-descricao="{{ aviso.descricao }}"
+                                    data-autor="{{ aviso.autor }}"
+                                    data-data="{{ aviso.data_criacao|date:"d \d\e F \d\e Y \à\s H:i" }}"
+                                    data-destinatario="{{ aviso.tipo_destinatario }}"
+                                    data-tipo="{{ aviso.tipo_aviso }}"
+                                >
+                                    <i class="bi bi-pencil-fill"></i>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="btn a-btn-silent"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#modalDelete"
+                                    data-id="{{ aviso.id_aviso }}"
+                                    data-titulo="{{ aviso.titulo_aviso }}"
+                                >
+                                    <i class="bi bi-trash3-fill"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="d-flex justify-content-center align-items-center p-2">
+                <button class="btn a-btn-silent" data-bs-toggle="modal" data-bs-target="#modalCreate">
+                    <i class="bi bi-plus-circle-fill fs-4"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <form method="post" id="formUpdate" >
+        {% csrf_token %}
+        <div class="modal fade" id="modalEdit" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header py-0">
+                        <div class="row">
+                            <div class="d-flex justify-content-start align-items-center mt-3 p-0 gap-2" style="margin-left: 1.2rem">
+                                <div>
+                                    <img
+                                        src="{% static 'img/aviso_info.png' %}"
+                                        data-info="{% static 'img/aviso_info.png' %}"
+                                        data-evento="{% static 'img/aviso_evento.png' %}"
+                                        data-emergencia="{% static 'img/aviso_urgente.png' %}"
+                                        width="50"
+                                        height="50"
+                                        id="modalImagem"
+                                    >
+                                </div>
+
+                                <div>
+                                    <select name="tipo_aviso" id="tipoAviso" class="form-select form-select-sm">
+                                        <option value="INFORMACAO">Informação</option>
+                                        <option value="EMERGENCIA">Emergência</option>
+                                        <option value="EVENTO">Evento</option>
+                                    </select>
+                                </div>
+
+                                
+                            </div>
+
+                            <div class="d-flex justify-content-start align-items-center p-0 ms-3 mb-2" style="gap: 1.1rem;">
+                                <label for="titulo_aviso">Título:</label>
+                                <input type="text" name="titulo_aviso" class="modal-title form-control form-control-sm" id="modalTitulo" style="width: 80%;">
+                            </div>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="btn-close position-absolute top-0 end-0 m-3"
+                            data-bs-dismiss="modal">
+                        </button>
+                    </div>
+
+                    <div class="modal-body">
+                        <div class="d-flex justify-content-center align-items-center p-0 mb-2">
+                            <textarea id="modalDescricao" name="descricao" class="form-control" rows="4"></textarea>
+                        </div>
+                        <hr>
+
+                        <div class="row gap-2 m-0 p-0">
+                            <div class="row align-items-center m-0 p-0">
+                                <label for="autor" class="col-auto">Autor:</label>
+                                <div class="col ps-0">
+                                    <p id="modalAutor" class="form-control form-control-sm m-0"></p>
+                                </div>
+                            </div>
+
+                            <div class="row align-items-center m-0 p-0">
+                                <label for="autor" class="col-auto">Publicado em:</label>
+                                <div class="col ps-0">
+                                    <p id="modalData" class="form-control form-control-sm m-0"></p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="col-auto">Destinado à:</label>
+                                <select name="tipo_destinatario" id="destinatarioAviso" class="form-select form-select-sm">
+                                    <option value="TODOS">Todos</option>
+                                    <option value="ALUNOS">Alunos</option>
+                                    <option value="MOTORISTAS">Motoristas</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end p-3">
+                        <button type="reset" class="btn a-btn-silent">Limpar</button>
+                        <button type="submit" class="btn btn-primary px-3">Salvar</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <form method="post" action="{% url 'aviso_create' %}" >
+        {% csrf_token %}
+        <div class="modal fade" id="modalCreate" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header py-0">
+                        <div class="row">
+                            <div class="d-flex justify-content-start align-items-center mt-3 p-0 gap-2" style="margin-left: 1.2rem">
+                                <div>
+                                    <img
+                                        src="{% static 'img/aviso_info.png' %}"
+                                        data-info="{% static 'img/aviso_info.png' %}"
+                                        data-evento="{% static 'img/aviso_evento.png' %}"
+                                        data-emergencia="{% static 'img/aviso_urgente.png' %}"
+                                        width="50"
+                                        height="50"
+                                        id="imagemCreate"
+                                    >
+                                </div>
+
+                                <div>
+                                    <select name="tipo_aviso" id="tipoAvisoCreate" class="form-select form-select-sm">
+                                        <option value="INFORMACAO">Informação</option>
+                                        <option value="EMERGENCIA">Emergência</option>
+                                        <option value="EVENTO">Evento</option>
+                                    </select>
+                                </div>
+
+                                
+                            </div>
+
+                            <div class="d-flex justify-content-start align-items-center p-0 ms-3 mb-2" style="gap: 1.1rem;">
+                                <label for="titulo_aviso">Título:</label>
+                                <input type="text" name="titulo_aviso" class="modal-title form-control form-control-sm" id="tituloCreate" style="width: 80%;">
+                            </div>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="btn-close position-absolute top-0 end-0 m-3"
+                            data-bs-dismiss="modal">
+                        </button>
+                    </div>
+
+                    <div class="modal-body">
+                        <div class="d-flex justify-content-center align-items-center p-0 mb-2">
+                            <textarea name="descricao" class="form-control" rows="4"></textarea>
+                        </div>
+                        <hr>
+
+                        <div class="row gap-2 m-0 p-0">
+                            <div class="row align-items-center m-0 p-0">
+                                <label for="autor" class="col-auto">Autor:</label>
+                                <div class="col ps-0">
+                                    <p class="form-control form-control-sm m-0">
+                                        {{ request.user.username }}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="col-auto">Destinado à:</label>
+                                <select name="tipo_destinatario" id="destinatarioCreate" class="form-select form-select-sm">
+                                    <option value="TODOS">Todos</option>
+                                    <option value="ALUNOS">Alunos</option>
+                                    <option value="MOTORISTAS">Motoristas</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end p-3">
+                        <button type="reset" class="btn a-btn-silent">Limpar</button>
+                        <button type="submit" class="btn btn-primary px-3">Salvar</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <form id="formDelete" method="POST">
+        {% csrf_token %}
+
+        <div class="modal fade" id="modalDelete" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title">Excluir aviso</h5>
+
+                        <button type="button" class="btn-close"
+                                data-bs-dismiss="modal">
+                        </button>
+                    </div>
+
+                    <div class="modal-body">
+                        <p>Tem certeza de que deseja excluir este aviso?</p>
+                        <p class="fw-bold mb-0" id="deleteTitulo"></p>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary-rota"
+                                data-bs-dismiss="modal">
+                            Cancelar
+                        </button>
+
+                        <button type="submit" class="btn btn-danger">
+                            Excluir
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </form>
+
+{% endblock content %}
+
+{% block js %}
+<script src="{% static 'js/aviso_motorista.js' %}"></script>
+{% endblock js %}
+

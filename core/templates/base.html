@@ -8,26 +8,25 @@
 
     <title>{% block title %}{% endblock %}</title>
 
-    <link rel="shortcut icon" href="{% static '/img/favicon.ico' %}" type="image/x-icon">
+    <link rel="shortcut icon" href="{% static 'img/favicon.ico' %}" type="image/x-icon">
 
-    <link href="{% static 'bootstrap-5.3.8-dist/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'node_modules/bootstrap-5.3.8-dist/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'node_modules/bootstrap-icons/font/bootstrap-icons.min.css' %}" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/base.css' %}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <script src="{% static 'bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js' %}"></script>
-
     {% block extra_css %}{% endblock extra_css %}
 </head>
 
-<body class="d-flex flex-column min-vh-100">
+<body>
     <header>
         {% block header %}
         {% endblock header %}
     </header>
 
-    <main class="d-flex flex-grow-1">
+    <main class="main-content">
         {% block content %}
         {% endblock %}
     </main>
@@ -37,6 +36,7 @@
         {% endblock footer %}
     </footer>
 
+    <script src="{% static 'node_modules/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js' %}"></script>
     {% block js %}
     {% endblock js %}
 </body>

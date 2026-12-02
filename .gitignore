@@ -7,14 +7,12 @@ env/
 __pycache__/
 *.py[cod]
 *$py.class
-
-# Django
-db.sqlite3
-*.sqlite3
+*.pyc
 
 # Variáveis de ambiente
 .env
 .env.*
+!.env.example
 
 # IDE
 .vscode/

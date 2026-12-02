@@ -1,0 +1,54 @@
+
+{% load static %}
+
+<header class="w-100">
+
+    <nav class="navbar bg-body shadow-sm py-2">
+
+        <div class="container-fluid px-3">
+
+            <a href="{% url 'painel_root' %}" class="navbar-brand d-flex align-items-center gap-2 m-0">
+                <img
+                    src="{% static 'img/rota_icon512.png' %}"
+                    alt="Logo Rota IFSP"
+                    width="32"
+                    height="32"
+                >
+
+                <span class="fw-bold" style="font-size: 16px;">
+                    ROTA <span class="text-success">IFSP</span>
+                </span>
+            </a>
+
+            <a href="{% url 'painel_crud' %}">Acesso a outros painéis (voltar)</a><br>
+
+            <div class="d-flex align-items-center gap-2">
+
+                <img
+                    src="https://placehold.co/100x100"
+                    alt="Foto do usuário"
+                    width="32"
+                    height="32"
+                    class="rounded-circle"
+                >
+
+                <button
+                    type="button"
+                    class="btn a-btn a-btn-silent d-flex align-items-center gap-2"
+                    style="font-size: 15px;"
+                    aria-label="Opções do usuário"
+                >
+
+                    {{ request.user.username|title }}
+
+                    <i class="bi bi-chevron-down"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>

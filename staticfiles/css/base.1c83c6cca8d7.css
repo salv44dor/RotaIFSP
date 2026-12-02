@@ -1,0 +1,191 @@
+:root{
+    --primary-yellow: #F3C67Bff !important;
+    --primary-gray: #f2f2f5 !important;
+    --primary-green: #0b7d40 !important;
+    --secondary-green: #0a6d38 !important;
+
+    --primary-red: #971414 !important;
+    --secondary-red: #8a1616 !important;
+    --tertiary-red: #b82c2c !important;
+
+    --primary-green-bg: rgba(11, 125, 64, 0.349);
+
+    --dark: #0b131d;
+
+    --secondary-gray: #adb5bd;
+    
+    /*--primary-yellow-light: #F3C67Bff;
+    --primary-gray-light: #E9EAEDff;
+    --primary-green-light: #5C8857ff;*/
+
+    --semi-transparent-red: rgba(226, 0, 0, 0.15);
+
+    --white: #FEFDFEff !important;
+}
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+header, footer {
+    flex-shrink: 0;
+}
+
+main {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+
+.primary-text{
+    color: var(--primary-green);
+    font-weight: 400;
+}
+.secondary-text{
+    color: var(--secondary-green);
+}
+.fs-hint{
+    font-size: 15px;
+}
+
+
+.p-2left{
+    padding: .5em .7em .5em .8em;
+}
+
+
+.btn{
+    transition: background-color 0.15s ease !important;
+    background-color: var(--primary-green);
+    border-color: var(--primary-green);
+    color: var(--white)
+}
+.btn:hover{
+    background-color: var(--secondary-green);
+    border-color: var(--secondary-green);
+    color: var(--white)
+}
+
+.btn:active{
+    background-color: var(--primary-green) !important;
+    border-color: var(--secondary-green) !important;
+    color: var(--white) !important;
+}
+
+.btn-danger{
+    background-color: var(--primary-red) !important;
+    border-color: var(--primary-red) !important;
+    color: var(--white) !important;
+}
+
+.btn-danger:hover{
+    background-color: var(--secondary-red) !important;
+    border-color: var(--secondary-red) !important;
+    color: var(--white) !important;
+}
+
+.btn-danger:active{
+    background-color: var(--tertiary-red) !important;
+    border-color: var(--tertiary-red) !important;
+    color: var(--white) !important;
+}
+
+.btn-secondary-rota {
+    background-color: var(--white);
+    color: var(--primary-green);
+}
+
+
+
+.form-control:focus,.form-select:focus {
+    border-color: var(--primary-green) !important;
+    box-shadow: 0 0 0 0.15rem rgba(25, 135, 84, 0.15) !important;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.form-control-invalid:focus,.form-select-invalid:focus {
+    border-color: var(--primary-red) !important;
+    box-shadow: 0 0 0 0.15rem var(--semi-transparent-red) !important;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.form-hint{
+    font-size: 20px;
+    color: red;
+    text-align: center;
+}
+
+
+.password-wrapper {
+    display: flex;
+    align-items: center;
+}
+.password-wrapper input {
+    flex: 1;
+}
+.password-wrapper input:focus {
+    outline: none;
+    box-shadow: none;
+}
+.password-wrapper:focus-within {
+    border-color: var(--primary-green) !important;
+    box-shadow: 0 0 0 0.15rem rgba(25, 135, 84, 0.15) !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.a-btn {
+    color: var(--dark);
+    background-color: transparent;
+    border: none;
+    box-sizing: border-box;
+    text-decoration: none;
+    transition-property: color, background-color;
+    transition-duration: .15s;
+    transition-timing-function: ease;
+}
+
+.a-btn:hover{
+    color: var(--secondary-green) !important;
+    font-weight: 500;
+    background: transparent;
+}
+
+.a-btn-silent{
+    color: var(--dark);
+    background-color: transparent;
+    border: none;
+    box-sizing: border-box;
+}
+
+.a-btn-silent:hover{
+    color: var(--secondary-green) !important;
+    border: transparent !important;
+    
+    background: transparent !important;
+}
+
+.a-btn-selected {
+    background-color: var(--primary-green) !important;
+    border-color: var(--secondary-green) !important;
+    color: var(--white) !important;
+}
+
+.a-btn-selected{
+    cursor: default;
+    pointer-events: none;
+}
+
+.bg-secondary{
+    background-color: var(--primary-gray) !important;
+}
