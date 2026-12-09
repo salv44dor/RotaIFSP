@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('destinatarioAviso').value = destinatario
 
         document.getElementById('formUpdate').action =
-            `/avisos/update/${idAviso}/`
+            `/avisos/update/${idAviso}`
 
     });
 
