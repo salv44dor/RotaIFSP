@@ -192,11 +192,15 @@ def painel_root(request):
         return redirect(painel_aluno)
     elif Motorista.objects.filter(usuario=request.user).exists():
         return redirect(painel_motorista)
+    elif request.user.is_superuser:
+        return redirect(crud)
 
     return redirect(crud)
 
 @login_required
 def painel_aluno(request):
+    if not Aluno.objects.filter(usuario=request.user).exists():
+        return redirect('acesso_negado')
 
     aluno = get_object_or_404(
         Aluno,
@@ -216,6 +220,9 @@ def painel_aluno(request):
 
 @login_required
 def painel_avisos_aluno(request):
+    if not Aluno.objects.filter(usuario=request.user).exists():
+        return redirect('acesso_negado')
+    
     avisos = Aviso.objects.all()
 
     context = {
@@ -227,6 +234,8 @@ def painel_avisos_aluno(request):
 
 @login_required
 def painel_motorista(request):
+    if not Motorista.objects.filter(usuario=request.user).exists():
+        return redirect('acesso_negado')
 
     motorista = get_object_or_404(
         Motorista,
@@ -246,6 +255,9 @@ def painel_motorista(request):
 
 @login_required
 def meu_veiculo_motorista(request):
+    if not Motorista.objects.filter(usuario=request.user).exists():
+        return redirect('acesso_negado')
+    
     veiculo = Veiculo.objects.all()
 
     context = {
@@ -256,6 +268,9 @@ def meu_veiculo_motorista(request):
 
 @login_required
 def painel_avisos_motorista(request):
+    if not Motorista.objects.filter(usuario=request.user).exists():
+        return redirect('acesso_negado')
+    
     avisos = Aviso.objects.all()
 
     context = {
@@ -270,6 +285,9 @@ def painel_avisos_motorista(request):
 
 @login_required
 def aviso_delete(request, id_aviso):
+    if not Motorista.objects.filter(usuario=request.user).exists():
+        return redirect('acesso_negado')
+
     if request.method != 'POST':
         return redirect(acesso_negado)
 
@@ -280,6 +298,9 @@ def aviso_delete(request, id_aviso):
 
 @login_required
 def aviso_update(request, id_aviso):
+    if not Motorista.objects.filter(usuario=request.user).exists():
+            return redirect('acesso_negado')
+    
     if request.method != 'POST':
         return redirect(acesso_negado)
 
@@ -296,6 +317,9 @@ def aviso_update(request, id_aviso):
 
 @login_required
 def aviso_create(request):
+    if not Motorista.objects.filter(usuario=request.user).exists():
+            return redirect('acesso_negado')
+    
     if request.method != 'POST':
         return redirect(acesso_negado)
 
