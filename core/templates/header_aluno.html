@@ -1,0 +1,43 @@
+
+{% load static %}
+
+<header class="w-100">
+
+    <nav class="navbar bg-body shadow-sm py-2">
+
+        <div class="container-fluid px-3">
+
+            <a href="{% url 'root' %}" class="navbar-brand d-flex align-items-center gap-2 m-0">
+                <img
+                    src="{% static 'img/rota_icon512.png' %}"
+                    alt="Logo Rota IFSP"
+                    width="32"
+                    height="32"
+                >
+
+                <span class="fw-bold" style="font-size: 16px;">
+                    ROTA <span class="text-success">IFSP</span>
+                </span>
+            </a>
+
+            {% if request.user.is_authenticated %}
+
+                <div class="d-flex align-items-center">
+
+                    <button type="button" class="btn a-btn a-btn-silent d-flex align-items-center gap-1 p-0 me-2" style="font-size: 14px;">
+                        
+                        <img src="{% static 'img/default_user.png' %}" width="25px" class="rounded-circle">
+
+                        {{ aluno.nome_completo|title }}
+
+                        <i class="bi bi-chevron-down"></i>
+
+                    </button>
+
+                </div>
+            {% endif %}
+        </div>
+
+    </nav>
+
+</header>

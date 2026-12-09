@@ -1,0 +1,58 @@
+<aside class="border-end bg-body-tertiary d-flex flex-column justify-content-between p-0">
+
+    <nav class="d-flex flex-column gap-1 p-3">
+        <a href="{% url 'aluno' %}" class="a-btn w-100 text-start d-flex align-items-center gap-3 px-3 py-2
+        {% if request.resolver_match.url_name == 'aluno' or request.resolver_match.url_name == 'motorista' %}a-btn-selected{% endif %}">
+
+            <i class="bi bi-house-fill" style="font-size: 20px;"></i>
+            Início
+        </a>
+
+
+        <!-- Minha rota -->
+        <a href="#"
+        class="a-btn w-100 text-start d-flex align-items-center gap-3 px-3 py-2">
+
+            <i class="bi bi-geo-alt-fill" style="font-size: 20px;"></i>
+            Minha rota
+        </a>
+
+        <a href="{% url 'veiculo_motorista' %}"
+        class="a-btn w-100 text-start d-flex align-items-center gap-3 px-3 py-2">
+
+            <i class="bi bi-bus-front-fill" style="font-size: 20px;"></i>
+            Meu veículo
+        </a>
+
+
+        <!-- Avisos -->
+        <a href="{% if tipo_usuario == 'ALUNO' %}{% url 'avisos_aluno' %}{% else %}{% url 'avisos_motorista' %}{% endif %}"
+            class="a-btn w-100 text-start d-flex align-items-center gap-3 px-3 py-2
+            {% if request.resolver_match.url_name == 'avisos_aluno' or request.resolver_match.url_name == 'avisos_motorista' %}a-btn-selected{% endif %}">
+
+            <i class="bi bi-bell-fill" style="font-size: 20px;"></i>
+            Avisos
+        </a>
+
+
+        <!-- Sobre -->
+        <a href="#"
+        class="a-btn w-100 text-start d-flex align-items-center gap-3 px-3 py-2
+        {% if request.resolver_match.url_name == 'sobre' %}a-btn-selected{% endif %}">
+
+            <i class="bi bi-info-circle-fill" style="font-size: 20px;"></i>
+            Sobre
+        </a>
+    </nav>
+
+
+    <!-- Sair -->
+    <div class="p-3">
+        <a href="{% url 'logout' %}"
+           class="a-btn a-btn-silent w-100 text-start d-flex align-items-center gap-3 px-3 py-2">
+
+            <i class="bi bi-box-arrow-right" style="font-size: 20px;"></i>
+            Sair
+        </a>
+    </div>
+</aside>

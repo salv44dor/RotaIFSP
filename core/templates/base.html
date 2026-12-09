@@ -1,4 +1,5 @@
 {% load static %}
+{% load group_tags %}
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -16,6 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
     {% block extra_css %}{% endblock extra_css %}
 </head>
@@ -28,6 +30,35 @@
 
     <main class="main-content">
         {% block content %}
+            {% if messages %}
+                <div class="container mt-3">
+                    {% for message in messages %}
+
+                        <div class="alert
+                            {% if message.tags == 'success' %}
+                                alert-success
+                            {% elif message.tags == 'error' %}
+                                alert-danger
+                            {% elif message.tags == 'warning' %}
+                                alert-warning
+                            {% else %}
+                                alert-info
+                            {% endif %}
+                            alert-dismissible fade show"
+                            role="alert">
+
+                            {{ message }}
+
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="alert">
+                            </button>
+
+                        </div>
+
+                    {% endfor %}
+                </div>
+            {% endif %}
         {% endblock %}
     </main>
 
@@ -37,7 +68,9 @@
     </footer>
 
     <script src="{% static 'node_modules/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     {% block js %}
     {% endblock js %}
+    
 </body>
 </html>

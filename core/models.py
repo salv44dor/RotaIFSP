@@ -1,4 +1,4 @@
-
+from django.conf import settings
 from django.db import models
 
 
@@ -6,21 +6,40 @@ from django.db import models
 # USUÁRIOS
 # ==========================================
 
-class Usuario(models.Model):
+class Aluno(models.Model):
+
+    class Status(models.TextChoices):
+        PENDENTE = 'PENDENTE', 'Pendente'
+        APROVADO = 'APROVADO', 'Aprovado'
+        REJEITADO = 'REJEITADO', 'Rejeitado'
+
+    id_aluno = models.AutoField(primary_key=True)
+
+    usuario = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='perfil_aluno'
+    )
+
     nome_completo = models.CharField(max_length=50)
-    email = models.EmailField(max_length=40, unique=True)
-    login = models.CharField(max_length=20, unique=True)
-    senha = models.CharField(max_length=250)
     cpf = models.CharField(max_length=14, unique=True)
-    telefone = models.CharField(max_length=15)
+    telefone = models.CharField(max_length=16)
     data_criacao = models.DateField(auto_now_add=True)
 
-    class Meta:
-        abstract = True
+    data_nascimento = models.DateField()
+    rua = models.CharField(max_length=100)
+    bairro = models.CharField(max_length=100)
+    numero_casa = models.IntegerField()
+    cidade = models.CharField(max_length=50)
 
+    curso = models.CharField(max_length=30)
+    prontuario = models.CharField(max_length=20, unique=True)
 
-class Aluno(Usuario):
-    id_aluno = models.AutoField(primary_key=True)
+    status = models.CharField(
+        max_length=10,
+        choices=Status.choices,
+        default=Status.PENDENTE
+    )
 
     class Meta:
         db_table = 'aluno'
@@ -29,15 +48,28 @@ class Aluno(Usuario):
         return self.nome_completo
 
 
-class Motorista(Usuario):
+class Motorista(models.Model):
+
     id_motorista = models.AutoField(primary_key=True)
+
+    usuario = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='perfil_motorista'
+    )
+
+    nome_completo = models.CharField(max_length=50)
+    cpf = models.CharField(max_length=14, unique=True)
+    telefone = models.CharField(max_length=15)
     cnh = models.CharField(max_length=11, unique=True)
+    data_criacao = models.DateField(auto_now_add=True)
 
     class Meta:
         db_table = 'motorista'
 
     def __str__(self):
         return self.nome_completo
+
 
 
 # ==========================================

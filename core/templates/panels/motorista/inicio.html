@@ -1,4 +1,4 @@
-{% extends "../../base.html" %}
+{% extends "base.html" %}
 {% load static %}
 
 {% block title %}
@@ -6,19 +6,20 @@
 {% endblock title %}
 
 {% block header %}
-{% include "header.html" %}
+{% include "header_motorista.html" %}
 {% endblock header %}
 
 {% block content %}
 
-{% include "sidebar.html" %}
+{% include "sidebar_motorista.html" %}
+
 
 <div class="col-md-10 ">
     <div>
         <div class="d-flex flex-row justify-content-start gap-3 align-items-center ms-4 mt-3">
-            <img src="https://placehold.co/100x100" style="width: 80px;">
+            {% comment %} <img src="https://placehold.co/100x100" style="width: 80px;"> {% endcomment %}
             <div class="d-flex justify-content-center align-items-start flex-column">
-                <h1 class="fs-2 p-0 m-0">Olá, {{request.user.username}}</h1>
+                <h1 class="fs-2 p-0 m-0">Olá, {{ motorista.nome_completo|title }}</h1>
                 <p class="text-secondary p-0 m-0">Matrícula: VP00000</p>
             </div>
         </div>

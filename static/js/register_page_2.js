@@ -1,49 +1,107 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    const cpfInput = document.getElementById("cpf");
     const emailInput = document.getElementById("email");
-    const cadAvisoText = document.getElementById("cad-feedback");
     const cadForm = document.getElementById("cad-form");
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    cpfInput.addEventListener("input", function () {
-        let valor = this.value.replace(/\D/g, "");
+    // VALIDAÇÃO DE E-MAIL
+    if (cadForm && emailInput) {
 
-        valor = valor.slice(0, 11);
+        cadForm.addEventListener("submit", function (event) {
 
-        valor = valor.replace(/(\d{3})(\d)/, "$1.$2");
-        valor = valor.replace(/(\d{3})(\d)/, "$1.$2");
-        valor = valor.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+            const valido = emailRegex.test(emailInput.value.trim());
 
-        this.value = valor;
-    });
-
-    cadForm.addEventListener("submit", function (event) {
-
-        if (!emailRegex.test(emailInput.value)) {
-
-            event.preventDefault();
-
-            const valido = emailRegex.test(this.value);
-
-            this.classList.toggle("form-control-invalid", !valido);
-
-            cadAvisoText.classList.toggle("d-none", valido);
+            emailInput.classList.toggle("is-invalid", !valido);
 
             if (!valido) {
-                cadAvisoText.innerHTML = "Digite um e-mail válido.";
+                event.preventDefault();
+                emailInput.focus();
+        
             }
 
-            emailInput.classList.add("form-control-invalid");
+        });
 
-            cadAvisoText.textContent = "Digite um e-mail válido.";
-            cadAvisoText.classList.remove("d-none");
+        emailInput.addEventListener("input", () => {
+            emailInput.classList.remove("form-control-invalid");
+        });
+    }
 
-            emailInput.focus();
+    // SALVAR E RECUPERAR CAMPOS
+    const campos = document.querySelectorAll(".salvar-valor");
+
+    campos.forEach(campo => {
+
+        const chave = `${location.pathname}-${campo.name}`;
+        const valor = sessionStorage.getItem(chave);
+
+        if (valor !== null) {
+            campo.value = valor;
+        }
+
+        const salvar = () => {
+            sessionStorage.setItem(chave, campo.value);
+        };
+
+        campo.addEventListener("input", salvar);    
+        campo.addEventListener("change", salvar);
+    });
+
+    // MOSTRAR / OCULTAR SENHA
+    const password = document.getElementById("password");
+    const toggle = document.getElementById("mostrarSenha");
+
+    if (password && toggle) {
+
+        toggle.addEventListener("click", () => {
+
+            const mostrando = password.type === "text";
+
+            password.type = mostrando ? "password" : "text";
+
+            toggle.textContent = mostrando
+                ? "Mostrar senha"
+                : "Ocultar senha";
+
+        });
+
+    }
+
+    const formulario = document.getElementById("cad-form");
+
+formulario.addEventListener("submit", function() {
+
+    const campos = [
+        "user",
+        "phone",
+        "cpf",
+        "data_nascimento",
+        "rua",
+        "bairro",
+        "num_casa",
+        "cidade"
+    ];
+
+    campos.forEach(nome => {
+
+        const chave = Object.keys(sessionStorage).find(
+            chave => chave.endsWith("-" + nome)
+        );
+
+        if (chave) {
+
+            const input = document.createElement("input");
+
+            input.type = "hidden";
+            input.name = nome;
+            input.value = sessionStorage.getItem(chave);
+
+            formulario.appendChild(input);
         }
 
     });
 
+});
+    
 });

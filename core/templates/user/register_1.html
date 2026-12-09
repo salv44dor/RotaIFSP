@@ -9,121 +9,113 @@
   <link rel="stylesheet" href="{% static 'register.css' %}" />
 {% endblock %}
 
+{% block header %}
+  {% include "header.html" %}
+{% endblock header %}
+
+
+
 {% block content %}
 
-<div class="d-flex flex-row flex-grow-1">
-  <div class="col-9 d-flex flex-column">
-    <div class="d-flex justify-content-start align-items-start flex-column ms-3">
-      <div class="p-0 gap-1 d-flex justify-content-start align-items-center my-0">
-        <img src="{% static 'img/rota_icon512.png' %}" style="width: 30px;" />
-        <p class="mt-3 fw-bold" style="font-size: 16px;">
-            ROTA <span class="text-success">IFSP</span>
-        </p>
-      </div>
-    </div>
-
+<div class="d-flex w-100 flex-row flex-grow-1">
+  <div class="w-100 d-flex flex-column h-100">
     <form method="POST" action="/register/2" class="d-flex flex-column flex-grow-1" id="cad-form">
-      {% csrf_token %}
-      <div class="d-flex justify-content-center align-items-center flex-column flex-grow-1" style="position: relative;">
-        <div class="text-center">
-          <h1 class="fs-2" style="font-weight: 500;">Dados pessoais</h1>
-          <p class="text-secondary">Preencha os dados abaixo e clique em avançar.</p>
-          <div class="col-md-9 form-hint d-none m-0 p-0" id="cad-feedback" style="position: absolute; left: 13.3%;">
-            Avisos/erros no preenchimento do cadastro *
-          </div>
+        {% csrf_token %}
+
+        <div class="d-flex flex-column justify-content-center align-items-center flex-grow-1 w-100">
+
+            <!-- TÍTULO -->
+            <div class="text-center">
+                <h1 class="fs-2 m-0" style="font-weight: 500;">
+                    Dados pessoais
+                </h1>
+                <p class="text-secondary">
+                    Preencha os dados abaixo e clique em avançar.
+                </p>
+            </div>
+
+            <!-- INPUTS -->
+            <div class="col-10 mt-5">
+                <div class="row justify-content-center">
+                  <div class="d-flex justify-content-center align-items-center flex-wrap mb-5"> <!-- DIV DOS INPUTS -->
+                    <div class="mb-4 me-4 col-md-5">
+                      <label for="user" class="form-label">Nome completo</label>
+                      <input type="text" class="form-control p-2left salvar-valor" id="user" name="user" placeholder="Digite seu nome completo" required>
+                    </div>
+
+                    <div class="mb-4 col-md-5">
+                      <label for="phone" class="form-label">Telefone</label>
+                      <div class="input-group">
+                        <span class="input-group-text bg-white">+55</span>
+                        <input type="text" class="form-control p-2left salvar-valor" id="phone" name="phone" placeholder="(__) _ ____-____" required>
+                      </div>
+                    </div>
+
+                    <div class="mb-4 me-4 col-md-5">
+                      <label for="cpf" class="form-label">CPF</label>
+                      <input type="text" 
+                              class="form-control p-2left salvar-valor" 
+                              id="cpf"
+                              name="cpf" 
+                              placeholder="___.___.___-__" 
+                              maxlength="14"
+                              required>
+                    </div>
+
+                    <div class="mb-4 col-md-5">
+                      <label for="prontuario" class="form-label">Data de Nascimento</label>
+                      <input type="date" class="form-control p-2left salvar-valor" id="data_nascimento" name="data_nascimento" required>
+                    </div>
+
+                    <div class="mb-4 me-4 col-md-5">
+                      <label for="rua" class="form-label">Rua</label>
+                      <input type="text" class="form-control p-2left salvar-valor" id="rua" name="rua" placeholder="Digite o nome da sua rua" required>
+                    </div>
+
+                    <div class="mb-4 col-md-5">
+                      <label for="bairro" class="form-label">Bairro</label>
+                      <input type="text" class="form-control p-2left salvar-valor" id="bairro" name="bairro" placeholder="Digite o nome do seu bairro" required>
+                    </div>
+
+                    <div class="mb-2 me-4 col-md-5">
+                      <label for="num_casa" class="form-label">Número</label>
+                      <input type="number" class="form-control p-2left salvar-valor" min="1" maxlength="7" id="num_casa" name="num_casa" placeholder="Digite o número da sua casa" required>
+                    </div>
+
+                    <div class="mb-2 col-md-5">
+                      <label for="cidade" class="form-label">Cidade</label>
+                      <select name="cidade" id="cidade" class="form-select salvar-valor" required>
+                        <option value="" disabled selected>Selecione sua cidade</option>
+                        <option value="votuporanga">Votuporanga</option>
+                        <option value="valentim_gentil">Valentim Gentil</option>
+                        <option value="cardoso">Cardoso</option>
+                        <option value="cosmorama">Cosmorama</option>
+                        <option value="parisi">Parisi</option>
+                        <option value="simonsen">Simonsen</option>
+                        <option value="nhandeara">Nhandeara</option>
+                      </select>
+                    </div>
+
+                    {% comment %} <div class="mb-5 col-md-5">
+                      <label for="password" class="form-label">Senha</label>
+                      <input type="text" class="form-control p-2left" id="password" name="password" placeholder="Digite sua senha" required>
+                    </div> {% endcomment %}
+                  </div>
+                </div>
+
+                <!-- BOTÕES -->
+                <div class="d-flex justify-content-end gap-3 col-11 ms-3">
+                    <a href="/login" class="btn btn-secondary-rota px-5">
+                        Cancelar
+                    </a>
+
+                    <button type="submit" class="btn px-5">
+                        Próximo
+                    </button>
+                </div>
+            </div>
         </div>
-
-        <div class="d-flex justify-content-center align-items-center flex-row flex-wrap mt-5">
-          <div class="d-flex justify-content-center align-items-center flex-wrap mb-5"> <!-- DIV DOS INPUTS -->
-            <div class="mb-4 me-4 col-md-5">
-              <label for="user" class="form-label">Nome completo</label>
-              <input type="text" class="form-control p-2left" id="user" name="user" placeholder="Digite seu nome completo" required>
-            </div>
-
-            <div class="mb-4 col-md-5">
-              <label for="phone" class="form-label">Telefone</label>
-              <div class="input-group">
-                <span class="input-group-text bg-white">+55</span>
-                <input type="text" class="form-control p-2left" id="phone" name="phone" placeholder="(__) _ ____-____" required>
-              </div>
-            </div>
-
-            <div class="mb-4 me-4 col-md-5">
-              <label for="cpf" class="form-label">CPF</label>
-              <input type="text" 
-                      class="form-control p-2left" 
-                      id="cpf"
-                      name="cpf" 
-                      placeholder="___.___.___-__" 
-                      maxlength="14"
-                      required>
-            </div>
-
-            <div class="mb-4 col-md-5">
-              <label for="user" class="form-label">Curso</label>
-              <select name="curso" id="curso" class="form-select" required>
-                <option value="" disabled selected>Selecione seu curso</option>
-                <option value="info-1">INFORMÁTICA 1</option>
-                <option value="info-2">INFORMÁTICA 2</option>
-                <option value="info-3">INFORMÁTICA 3</option>
-                <option value="edi-1" >EDIFICAÇÕES 1</option>
-                <option value="edi-2" >EDIFICAÇÕES 2</option>
-                <option value="edi-3" >EDIFICAÇÕES 3</option>
-                <option value="meca-1">MECATRÔNICA 1</option>
-                <option value="meca-2">MECATRÔNICA 2</option>
-                <option value="meca-3">MECATRÔNICA 3</option>
-              </select>
-            </div>
-
-            <div class="mb-5 me-4 col-md-5">
-              <label for="prontuario" class="form-label">Prontuário</label>
-              <div class="input-group">
-                <span class="input-group-text bg-white">VP</span>
-                <input type="text" class="form-control p-2left" id="prontuario" name="prontuario" placeholder="Digite seu prontuário" required>
-              </div>
-            </div>
-
-            <div class="mb-5 col-md-5">
-              <label for="prontuario" class="form-label">Data de Nascimento</label>
-              <input type="date" class="form-control p-2left" id="prontuario" name="prontuario" placeholder="Digite seu prontuário" required>
-            </div>
-
-            {% comment %} <div class="mb-5 col-md-5">
-              <label for="password" class="form-label">Senha</label>
-              <input type="text" class="form-control p-2left" id="password" name="password" placeholder="Digite sua senha" required>
-            </div> {% endcomment %}
-          </div>
-
-          <div class="col-md-10 ms-4 mt-4"> <!-- DIV DOS BOTOES -->
-            <div class="d-flex justify-content-end align-item-center gap-3">
-              <a href="/login" class="btn btn-secondary-rota px-5">Cancelar</a>
-              <button type="submit" class="btn px-5">Próximo 1/N</button>
-            </div>
-          </div>
-        </div>
-      </div>
     </form>
-  </div>
-  <div class="vr text-secondary"></div>
-  <div class="d-flex justify-content-center align-items-center flex-column cadastro-info p-5" style="position: relative;">
-    <img
-        src="{% static 'img/register_info_bg.png' %}"
-        class="cadastro-info"
-        style="
-            width: 100%;
-            height: 100%; 
-            object-fit: cover;
-            position: absolute;
-            z-index: -1;
-          "
-    >
-    <img src="{% static "img/enviar_solicitacao.png" %}" style="width: 100px;">
-    <span class="text-center fs-4 fw-semibold mb-2 mt-3">
-      Após o envio
-    </span>
-    <span class="text-center">
-      Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia reprehenderit itaque, corrupti illum eum dolores consectetur odit voluptatem laudantium sed ut quasi, fugit omnis commodi sequi perspiciatis aliquid, amet exercitationem.
-    </span>
   </div>
 </div>
 

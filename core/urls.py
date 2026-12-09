@@ -15,14 +15,17 @@ urlpatterns = [
     path("register/", register_root_view, name="register_root"),
     path("register/1", register1_view, name="register_1"),
     path("register/2", register2_view, name="register_2"),
+    path("register/finalizar", finalizar_cadastro, name="register_finalizar"),
 
     path("painel", painel_root, name="painel_root"),
     path("painel/", painel_root, name="painel_root"),
-    path("painel/aluno", painel_aluno, name="aluno"),
-    path("painel/motorista", painel_motorista, name="motorista"),
 
+    path("painel/aluno", painel_aluno, name="aluno"),
     path("painel/aluno/avisos", painel_avisos_aluno, name="avisos_aluno"),
+
+    path("painel/motorista", painel_motorista, name="motorista"),
     path("painel/motorista/avisos", painel_avisos_motorista, name="avisos_motorista"),
+    path("painel/motorista/veiculo", meu_veiculo_motorista, name="veiculo_motorista"),
 
     path("painel/painel_crud", crud, name="painel_crud"),
 

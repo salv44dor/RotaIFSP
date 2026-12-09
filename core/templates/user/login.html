@@ -7,57 +7,38 @@
 <link rel="stylesheet" href="{% static 'css/login.css' %}">
 {% endblock %}
 
+{% block header %}
+    {% include "header.html" %}
+{% endblock header %}
 
 {% block content %}
-<div class="d-flex justify-content-start align-items-center flex-column flex-grow-1">
-    <div class="col-9 w-100">
-        <div class="p-0 gap-1 d-flex justify-content-start align-items-center my-0 ms-3">
-            <img src="{% static 'img/rota_icon512.png' %}" style="width: 30px;" />
-            <p class="mt-3 fw-bold" style="font-size: 16px;">
-                ROTA <span class="text-success">IFSP</span>
-            </p>
-        </div>
-    </div>
+
+<div class="container-fluid d-flex justify-content-center align-items-center flex-column flex-grow-1">
     <div class="mx-0 bg-white rounded p-2 shadow mt-4" style="width: 32rem;">
-        <form method="POST" style="padding: 1.2rem;" class="d-flex flex-grow-1 flex-column m-0">
+        <form method="POST" style="padding: 1.2rem;">
             {% csrf_token %}
             <div class="d-flex flex-grow-1 justify-content-center align-items-center flex-column">
-                <div style="line-height: 0.1;" class="mb-4 text-center">
+                <div style="line-height: 0.1;" class="mb-5 text-center">
                     <h1 class="fw-semibold fs-2">Bem-vindo!</h1>
                     <p class="text-body-secondary fs-hint">Faça login para acessar sua conta</p>
                 </div>
 
-                <div class="mb-3 col-md-12">
+                <div class="mb-4 mt-2 col-md-12">
                     <label for="user" class="form-label">Login</label>
+                    {% comment %} is-invalid {% endcomment %}
                     <input type="text" class="form-control p-2left" id="user" name="user" placeholder="Login">
                 </div>
                 <div class="col-md-12">
-                    <label for="password" class="form-label">Senha</label>
-                    <div class="form-control d-flex align-items-center password-wrapper p-2left">
-                        <input 
-                            type="password" 
-                            class="border-0 flex-grow-1"
-                            id="password" 
-                            name="password" 
-                            placeholder="Senha"
-                        >
-
-                        <button type="button" class="btn-secondary-rota bg-transparent border-0 p-0 d-flex justify-content-center" id="togglePassword">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-eye" viewBox="0 0 16 16" id="eye-turn-on">
-                                <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"/>
-                                <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"/>
-                            </svg>
-
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-eye-slash d-none" viewBox="0 0 16 16" id="eye-turn-off">
-                                <path d="M13.359 11.238C15.06 9.72 16 8 16 8s-3-5.5-8-5.5a7 7 0 0 0-2.79.588l.77.771A6 6 0 0 1 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755q-.247.248-.517.486z"/>
-                                <path d="M11.297 9.176a3.5 3.5 0 0 0-4.474-4.474l.823.823a2.5 2.5 0 0 1 2.829 2.829zm-2.943 1.299.822.822a3.5 3.5 0 0 1-4.474-4.474l.823.823a2.5 2.5 0 0 0 2.829 2.829"/>
-                                <path d="M3.35 5.47q-.27.24-.518.487A13 13 0 0 0 1.172 8l.195.288c.335.48.83 1.12 1.465 1.755C4.121 11.332 5.881 12.5 8 12.5c.716 0 1.39-.133 2.02-.36l.77.772A7 7 0 0 1 8 13.5C3 13.5 0 8 0 8s.939-1.721 2.641-3.238l.708.709zm10.296 8.884-12-12 .708-.708 12 12z"/>
-                            </svg>
-                        </button>
+                    <div class="d-flex justify-content-between">
+                        <label for="password" class="form-label ">Senha</label>
+                        <button type="button" id="mostrarSenha" class="a-btn-silent " style="font-size:12px;">Mostrar senha</button>
+                    </div>
+                    <div class="form-control password-wrapper  p-2left">{% comment %} is-invalid {% endcomment %}
+                        <input type="password" class="border-0 flex-grow-1" id="password" name="password" placeholder="Senha">
                     </div>
                 </div>
                 <div class="d-flex justify-content-end align-items-end w-100 mt-2 mb-5">
-                    <a class="fs-hint text-decoration-none text-success" href="#">Esqueceu sua senha?</a>
+                    <a class="fs-hint text-decoration-none text-success" href="">Esqueceu sua senha?</a>
                 </div>
                 
 
@@ -74,5 +55,11 @@
     </div>
 </div>
 {% endblock content %}
+
+
+{% block js %}
+<script src="{% static 'js/login.js ' %}"></script>
+{% endblock js %}
+
 
 
