@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const emailInput = document.getElementById("email");
     const cadForm = document.getElementById("cad-form");
+    const btnSubmit = document.getElementById("btnSubmit");
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -70,38 +71,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const formulario = document.getElementById("cad-form");
 
-formulario.addEventListener("submit", function() {
+    formulario.addEventListener("submit", function() {
 
-    const campos = [
-        "user",
-        "phone",
-        "cpf",
-        "data_nascimento",
-        "rua",
-        "bairro",
-        "num_casa",
-        "cidade"
-    ];
+        const campos = [
+            "user",
+            "phone",
+            "cpf",
+            "data_nascimento",
+            "rua",
+            "bairro",
+            "num_casa",
+            "cidade"
+        ];
 
-    campos.forEach(nome => {
+        campos.forEach(nome => {
 
-        const chave = Object.keys(sessionStorage).find(
-            chave => chave.endsWith("-" + nome)
-        );
+            const chave = Object.keys(sessionStorage).find(
+                chave => chave.endsWith("-" + nome)
+            );
 
-        if (chave) {
+            if (chave) {
 
-            const input = document.createElement("input");
+                const input = document.createElement("input");
 
-            input.type = "hidden";
-            input.name = nome;
-            input.value = sessionStorage.getItem(chave);
+                input.type = "hidden";
+                input.name = nome;
+                input.value = sessionStorage.getItem(chave);
 
-            formulario.appendChild(input);
-        }
+                formulario.appendChild(input);
+            }
+
+        });
 
     });
-
-});
     
 });

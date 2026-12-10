@@ -1,15 +1,141 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    Rota IFSP - Meu veículo
+{% endblock title %}
 
 {% block extra_css %}
 {% endblock extra_css %}
 
 {% block header %}
-    {% include 'header.html' %}
+    {% include 'header_motorista.html' %}
 {% endblock header %}
 
 {% block content %}
 
-    {% include "sidebar.html" %}
+    {% include "sidebar_motorista.html" %}
+
+    {% if veiculo %}
+    <div class="container-fluid mt-2">
+        <div>
+            <h3 class="fs-semibold mb-0">{{ veiculo.modelo|title }}</h3>
+            <p class="text-secondary">Informações do veículo.</p>
+        </div>
+        <div class="d-flex flex-row">
+            <div class="rounded-3 bg">
+                <img src="{% static 'img/bus_motorista.png' %}" width="500">
+            </div>
+            <div style="width: 25%;">
+                <div>
+                    <h4>Placa</h4>
+                    <p class="fw-semibold form-control">{{ veiculo.placa }}</p>
+                </div>
+                <div>
+                    <h4>Capacidade</h4>
+                    <p class="fw-semibold form-control">{{ veiculo.capacidade }}</p>
+                </div>
+                <div>
+                    <h4>Motorista</h4>
+                    <p class="fw-semibold form-control">{{ request.user.perfil_motorista.nome_completo }}</p>
+                </div>
+                <div>
+                    <form method="POST" id="formStatus" action="{% url "alterar_veiculo" veiculo.id_veiculo %}">
+                        {% csrf_token %}
+                        <label for="estado" class="fs-4 fw-semibold">Alterar estado atual</label>
+                        <select name="estado" class="form-select" id="statusSelect" required>
+                            <option value="" disabled>Estado atual</option>
+
+                            <option value="PARADO"
+                            {% if veiculo.estado == "PARADO" %}selected{% endif %}
+                            >Parado</option>
+                            
+                            <option value="EM_ROTA"
+                            {% if veiculo.estado == "EM_ROTA" %}selected{% endif %}
+                            >Em rota</option>
+
+                            <option value="MANUTENCAO"
+                            {% if veiculo.estado == "MANUTENCAO" %}selected{% endif %}
+                            >Em manutenção</option>
+
+                        </select>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="mb-2">
+            <h3>Status atual</h3>
+            <div class="card shadow-sm p-3 px-2">
+                <div class="d-flex flex-row align-items-center gap-2 ms-2">
+                    <div class="rounded-circle
+                    {% if veiculo.estado == "PARADO" %}
+                        bg-danger
+                    {% else %}
+                        {% if veiculo.estado == "EM_ROTA" %}
+                            bg-success
+                            {% else %}
+                                bg-warning
+                        {% endif %}
+                    {% endif %}" 
+                    style="height: 20px; width: 20px;"></div>
+                    <h4 class="m-0 mb-1 fw-semibold
+                        {% if veiculo.estado == "PARADO" %}
+                            text-danger
+                        {% else %}
+                            {% if veiculo.estado == "EM_ROTA" %}
+                                text-success
+                                {% else %}
+                                    text-warning
+                            {% endif %}
+                        {% endif %}
+                    ">{{ veiculo.get_estado_display|lower|capfirst }}</h4>
+                </div>
+                {% if veiculo.estado == "EM_ROTA" %}
+                    <hr class="mb-3 mt-2">
+                    <div>
+                        <a href="#" class="ms-2 mb-0 primary-text fs-5 a-btn a-btn-underline">{{ veiculo.rotas.first.nome_rota }}</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+
+        <div class="modal fade" id="confirmacaoModal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title">Confirmar alteração</h5>
+                        <button type="button" class="btn-close"
+                            data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        Deseja realmente continuar?
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary-rota"
+                            data-bs-dismiss="modal">
+                            Cancelar
+                        </button>
+
+                        <button type="button" class="btn btn-success" id="confirmar">
+                            Confirmar
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="d-flex justify-content-center align-items-center w-100">
+        <h5 class="text-secondary">Você ainda não tem um veículo associado.</h5>
+    </div>
+    {% endif %}
+
+    
 
 {% endblock content %}
 
@@ -18,4 +144,5 @@
 {% endblock footer %}
 
 {% block js %}
+    <script src="{% static 'js/veiculo.js' %}"></script>
 {% endblock js %}

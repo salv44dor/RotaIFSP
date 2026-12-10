@@ -65,8 +65,29 @@ input[type=number]::-webkit-outer-spin-button {
     min-width: 0;
 }
 
+.alert-success {
+    background-color: #d1e7dd !important;
+    border-color: #badbcc !important;
+    color: #0f5132 !important;
+}
 
+.alert-error {
+    background-color: #f8d7da !important;
+    border-color: #f5c2c7 !important;
+    color: #842029 !important;
+}
 
+.alert-warning {
+    background-color: #fff3cd !important;
+    border-color: #ffecb5 !important;
+    color: #664d03 !important;
+}
+
+.alert-info {
+    background-color: #cff4fc !important;
+    border-color: #b6effb !important;
+    color: #055160 !important;
+}
 
 .primary-text{
     color: var(--primary-green);
@@ -177,7 +198,6 @@ input[type=number]::-webkit-outer-spin-button {
 
 .a-btn:hover{
     color: var(--secondary-green) !important;
-    font-weight: 500;
     background: transparent;
 }
 

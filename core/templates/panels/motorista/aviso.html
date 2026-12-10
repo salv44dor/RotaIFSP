@@ -2,6 +2,10 @@
 {% extends "base.html" %}
 {% load static %}
 
+{% block title %}
+    Rota IFSP - Avisos
+{% endblock title %}
+
 {% block header %}
     {% include "header_motorista.html" %}
 {% endblock header %}
@@ -77,32 +81,36 @@
                             <td>{{ aviso.data_criacao|date:"d \d\e F \d\e Y \à\s H:i" }}</td>
                             <td class="text-center">{{ aviso.tipo_destinatario }}</td>
                             <td class="text-center text-nowrap">
-                                <button
-                                    type="button"
-                                    class="btn a-btn-silent"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#modalEdit"
-                                    data-id="{{ aviso.id_aviso }}"
-                                    data-titulo="{{ aviso.titulo_aviso }}"
-                                    data-descricao="{{ aviso.descricao }}"
-                                    data-autor="{{ aviso.autor }}"
-                                    data-data="{{ aviso.data_criacao|date:"d \d\e F \d\e Y \à\s H:i" }}"
-                                    data-destinatario="{{ aviso.tipo_destinatario }}"
-                                    data-tipo="{{ aviso.tipo_aviso }}"
-                                >
-                                    <i class="bi bi-pencil-fill"></i>
-                                </button>
+                                {% if aviso.autor == request.user.perfil_motorista.nome_completo %}
+                                    <button
+                                        type="button"
+                                        class="btn a-btn-silent"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#modalEdit"
+                                        data-id="{{ aviso.id_aviso }}"
+                                        data-titulo="{{ aviso.titulo_aviso }}"
+                                        data-descricao="{{ aviso.descricao }}"
+                                        data-autor="{{ aviso.autor }}"
+                                        data-data="{{ aviso.data_criacao|date:"d \d\e F \d\e Y \à\s H:i" }}"
+                                        data-destinatario="{{ aviso.tipo_destinatario }}"
+                                        data-tipo="{{ aviso.tipo_aviso }}"
+                                    >
+                                        <i class="bi bi-pencil-fill"></i>
+                                    </button>
 
-                                <button
-                                    type="button"
-                                    class="btn a-btn-silent"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#modalDelete"
-                                    data-id="{{ aviso.id_aviso }}"
-                                    data-titulo="{{ aviso.titulo_aviso }}"
-                                >
-                                    <i class="bi bi-trash3-fill"></i>
-                                </button>
+                                    <button
+                                        type="button"
+                                        class="btn a-btn-silent"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#modalDelete"
+                                        data-id="{{ aviso.id_aviso }}"
+                                        data-titulo="{{ aviso.titulo_aviso }}"
+                                        data-autor="{{ aviso.autor }}"
+                                        data-tipo="{{ aviso.tipo_aviso }}"
+                                    >
+                                        <i class="bi bi-trash3-fill"></i>
+                                    </button>
+                                {% endif %}
                             </td>
                         </tr>
                     {% endfor %}
@@ -258,7 +266,7 @@
                                 <label for="autor" class="col-auto">Autor:</label>
                                 <div class="col ps-0">
                                     <p class="form-control form-control-sm m-0">
-                                        {{ motorista.nome_completo|title }}
+                                        {{ request.user.perfil_motorista.nome_completo|title }}
                                     </p>
                                 </div>
                             </div>
@@ -301,7 +309,23 @@
 
                     <div class="modal-body">
                         <p>Tem certeza de que deseja excluir este aviso?</p>
-                        <p class="fw-bold mb-0" id="deleteTitulo"></p>
+                        <div class="d-flex flex-row align-items-center gap-2">
+                            <img
+                                src="{% static 'img/aviso_info.png' %}"
+                                data-info="{% static 'img/aviso_info.png' %}"
+                                data-evento="{% static 'img/aviso_evento.png' %}"
+                                data-emergencia="{% static 'img/aviso_urgente.png' %}"
+                                width="60"
+                                height="60"
+                                id="imagemDelete">
+
+                            <div class="d-flex flex-column w-100 gap-2">
+                                <p class="form-control form-control-sm m-0" id="deleteTitulo"></p>
+                                <p class="form-control form-control-sm m-0" id="deleteAutor"></p>
+                            </div>
+
+                        </div>
+                        
                     </div>
 
                     <div class="modal-footer">
@@ -320,9 +344,48 @@
         </div>
     </form>
 
+    <div class="modal fade" id="modalMessage" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        Mensagens
+                    </h5>
+
+                    <button type="button" class="btn-close"
+                            data-bs-dismiss="modal">
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="d-flex flex-column gap-2">
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }} alert-dismissible fade show"
+                                role="alert">
+
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
 {% endblock content %}
 
 {% block js %}
+{% if messages %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const modalElement = document.getElementById('modalMessage');
+        const modal = new bootstrap.Modal(modalElement);
+
+        modal.show();
+    });
+</script>
+{% endif %}
 <script src="{% static 'js/aviso_motorista.js' %}"></script>
 {% endblock js %}
 

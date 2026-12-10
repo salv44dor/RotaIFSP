@@ -10,10 +10,24 @@
 
     <h4 class="mt-1 mb-1">HTTP 403</h2>
 
-    <p>Você não possui autorização para acessar esta página.</p>
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show w-100" style="line-height: 1.4;">
 
-    <button onclick="window.history.back()" class="btn btn-primary">
-        Voltar
-    </button>
+                <div class="pe-4">
+                    {{ message }}
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Você não possui autorização para acessar esta página.</p>
+    {% endif %}
+
+    <div class="d-flex flex-row gap-2">
+        <a href="{% url "root" %}" class="btn btn-primary px-4">
+            Voltar ao início
+        </a>
+        <a href="{% url "logout" %}" class="btn btn-secondary-rota px-4">Sair</a>
+    </div>
 </div>
 {% endblock %}

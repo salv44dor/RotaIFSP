@@ -20,6 +20,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Carrega as variáveis do arquivo .env
 load_dotenv(BASE_DIR / ".env")
 
+print("DEBUG ENV:", repr(os.environ.get('DEBUG')))
+
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
@@ -31,7 +33,7 @@ SECRET_KEY = os.environ.get(
 )
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.environ.get('DEBUG', 'True') == 'True'
+DEBUG = os.getenv('DEBUG', 'False').strip().lower() in ('true', '1', 'yes')
 
 ALLOWED_HOSTS = [
     'localhost',
@@ -41,6 +43,8 @@ ALLOWED_HOSTS = [
 if os.environ.get('RENDER_EXTERNAL_HOSTNAME'):
     ALLOWED_HOSTS.append(os.environ['RENDER_EXTERNAL_HOSTNAME'])
 
+CSRF_FAILURE_VIEW = 'core.views.csrf_failure'
+handler405 = 'core.views.error_405'
 
 # Application definition
 

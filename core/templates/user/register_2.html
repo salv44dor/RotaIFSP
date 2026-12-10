@@ -22,7 +22,19 @@
         <div class="text-center">
           <h1 class="fs-2" style="font-weight: 500;">Dados institucionais</h1>
           <p class="text-secondary">Preencha os dados abaixo e envie a solicitação.</p>
-          <p class="text-danger mt-1">{{ message }}</p>
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert p-0 py-3 alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                  {{ message }}
+
+                  <button type="button" 
+                          class="btn-close" 
+                          data-bs-dismiss="alert" 
+                          aria-label="Fechar">
+                  </button>
+              </div>
+            {% endfor %}
+          {% endif %}
         </div>
 
         <div class="d-flex justify-content-center align-items-center flex-row flex-wrap mt-5">
@@ -71,7 +83,7 @@
             <div class="d-flex justify-content-end align-item-end gap-3">
               <a href="/login" class="btn btn-secondary-rota px-5">Cancelar</a>
               <a href="/register/1" class="btn px-5">Voltar</a>
-              <button type="submit" class="btn px-5">Enviar solicitação</button>
+              <button type="submit" id="btnSubmit" class="btn px-5">Enviar solicitação</button>
             </div>
           </div>
         </div>

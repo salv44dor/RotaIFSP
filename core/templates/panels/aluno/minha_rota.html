@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    Rota IFSP - Minha rota
+{% endblock title %}
+
+{% block header %}
+{% include "header_aluno.html" %}
+{% endblock header %}
+
+{% block content %}
+
+{% include "sidebar_aluno.html" %}
+
+<div class="col-md-10 p-3">
+    <div class="d-flex flex-row justify-content-between gap-3 align-items-end ms-3 mt-1">
+        <div class="d-flex justify-content-center align-items-start flex-column">
+            <h1 class="fs-3 p-0 m-0">Minha rota</h1>
+            <p class="text-secondary p-0 m-0">Informações de suas rotas.</p>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-4">
+        {% if not rota_volta and not rota_ida %}
+        <div class="d-flex justify-content-center align-items-center w-100">
+            <h5 class="text-secondary">Você ainda não tem uma rota associada.</h5>
+        </div>
+        {% else %}
+            {% if rota_ida %}
+            <div class="col-md-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+
+                        <div class="d-flex align-items-center gap-2 mb-4">
+                            <h5 class="card-title mb-0">{{ rota_ida.id_rota }}. {{ rota_ida.nome_rota|title }} - Ida</h5>
+                        </div>
+
+                        <ul class="list-unstyled ms-3 mb-0 border-start border-success border-3">
+                            {% for ponto in pontos_ida %}
+                                <li class="position-relative ps-4 py-3">
+                                    <span class="position-absolute rounded-circle bg-success"
+                                        style="width: 15px; height: 15px; top: 50%; left: 1.5px; transform: translate(-65%, -50%);"></span>
+                                    <div class="d-flex flex-row m-0 gap-1 mb-1">
+                                    <div class="d-flex flex-row justify-content-between gap-2 w-100">
+                                        <span class="fw-semibold">{{ ponto.rua }} {{ ponto.numero }}, {{ ponto.bairro }}</span>
+                                        <p class="text-body-secondary m-0">≈{{ ponto.horario_previsto }}</p>
+                                    </div>
+                                    </div>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            {% if rota_volta %}
+            <div class="col-md-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+
+                        <div class="d-flex align-items-center gap-2 mb-4">
+                            <h5 class="card-title mb-0">{{ rota_volta.nome_rota }} - Volta</h5>
+                        </div>
+
+                        <ul class="list-unstyled ms-3 mb-0 border-start border-success border-3">
+                            {% for ponto in pontos_volta %}
+                                <li class="position-relative ps-4 py-3">
+                                    <span class="position-absolute rounded-circle bg-success"
+                                        style="width: 15px; height: 15px; top: 50%; left: 1.5px; transform: translate(-65%, -50%);"></span>
+                                    <div class="d-flex flex-row m-0 gap-1 mb-1">
+                                    <span class="fw-semibold">{{ ponto.rua }} {{ ponto.numero }}, {{ ponto.bairro }}</span>
+                                    <p class="text-body-secondary m-0">≈{{ ponto.horario_previsto }}</p>
+                                    </div>
+                                </li>
+                                <p></p>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        {% endif %}
+    </div>
+</div>
+
+{% endblock content %}
+
+{% block js %}
+<script type="importmap">
+    {"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js"}}
+</script>
+
+<script src="{% static 'js/aluno_home.js' %}"></script>
+{% endblock js %}
+

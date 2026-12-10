@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex-flex-column">
+    <p>PAINEL ALUNOS (READ) -></p><a href="{% url 'aluno' %}">/painel/aluno</a>
+    <p>PAINEL MOTORISTA (CREATE/READ/UPDATE/DELETE) -></p><a href="{% url 'motorista' %}">/painel/motorista</a>
+    <p>PAINEL ADMIN (CREATE/READ/UPDATE/DELETE) -></p><a href="/admin">/admin</a>   
+</div>
+{% endblock content %}
+

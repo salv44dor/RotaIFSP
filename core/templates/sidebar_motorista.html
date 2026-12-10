@@ -1,4 +1,11 @@
-<aside class="border-end bg-body-tertiary d-flex flex-column justify-content-between p-0">
+{% load static %}
+<aside class="border-end d-flex flex-column justify-content-between p-0"
+    style="
+        background-image: url('{% static 'img/background_sidebar.png' %}');
+        background-repeat: no-repeat;
+        background-position: center bottom;
+        background-size: 100% auto;
+    ">
 
     <nav class="d-flex flex-column gap-1 p-3">
         <a href="{% url 'motorista' %}" class="a-btn w-100 text-start d-flex align-items-center gap-3 px-3 py-2
@@ -8,17 +15,9 @@
             Início
         </a>
 
-
-        <!-- Minha rota -->
-        <a href="#"
-        class="a-btn w-100 text-start d-flex align-items-center gap-3 px-3 py-2">
-
-            <i class="bi bi-geo-alt-fill" style="font-size: 20px;"></i>
-            Minha rota
-        </a>
-
         <a href="{% url 'veiculo_motorista' %}"
-        class="a-btn w-100 text-start d-flex align-items-center gap-3 px-3 py-2">
+        class="a-btn w-100 text-start d-flex align-items-center gap-3 px-3 py-2
+        {% if request.resolver_match.url_name == 'veiculo_motorista' %}a-btn-selected{% endif %}">
 
             <i class="bi bi-bus-front-fill" style="font-size: 20px;"></i>
             Meu veículo
@@ -36,23 +35,12 @@
 
 
         <!-- Sobre -->
-        <a href="#"
+        <a href="{% url 'motorista_ajuda' %}"
         class="a-btn w-100 text-start d-flex align-items-center gap-3 px-3 py-2
-        {% if request.resolver_match.url_name == 'sobre' %}a-btn-selected{% endif %}">
+        {% if request.resolver_match.url_name == 'motorista_ajuda' %}a-btn-selected{% endif %}">
 
-            <i class="bi bi-info-circle-fill" style="font-size: 20px;"></i>
-            Sobre
+            <i class="bi bi-question-circle-fill" style="font-size: 20px;"></i>
+            Ajuda
         </a>
     </nav>
-
-
-    <!-- Sair -->
-    <div class="p-3">
-        <a href="{% url 'logout' %}"
-           class="a-btn a-btn-silent w-100 text-start d-flex align-items-center gap-3 px-3 py-2">
-
-            <i class="bi bi-box-arrow-right" style="font-size: 20px;"></i>
-            Sair
-        </a>
-    </div>
 </aside>

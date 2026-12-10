@@ -41,6 +41,13 @@ class Aluno(models.Model):
         default=Status.PENDENTE
     )
 
+    rotas = models.ManyToManyField(
+        'Rota',
+        through='AlunoRota',
+        related_name='alunos',
+        blank=True
+    )
+
     class Meta:
         db_table = 'aluno'
 
@@ -81,13 +88,14 @@ class Veiculo(models.Model):
     class Status(models.TextChoices):
         EM_ROTA = 'EM_ROTA', 'Em rota'
         PARADO = 'PARADO', 'Parado'
-        MANUTENCAO = 'MANUTENCAO', 'Manutenção'
+        MANUTENCAO = 'MANUTENCAO', 'Em manutenção'
 
     id_veiculo = models.AutoField(primary_key=True)
     placa = models.CharField(max_length=7, unique=True)
     modelo = models.CharField(max_length=20)
     cod_chassi = models.CharField(max_length=17, unique=True)
     ano = models.IntegerField()
+    capacidade = models.IntegerField(default=0)
     estado = models.CharField(
         max_length=12,
         choices=Status.choices
@@ -141,6 +149,39 @@ class Rota(models.Model):
         return self.nome_rota
 
 
+class AlunoRota(models.Model):
+
+    class TipoTrajeto(models.TextChoices):
+        IDA = 'IDA', 'Ida'
+        VOLTA = 'VOLTA', 'Volta'
+
+    id_aluno_rota = models.AutoField(primary_key=True)
+
+    aluno = models.ForeignKey(
+        Aluno,
+        on_delete=models.CASCADE,
+        related_name='vinculos_rotas'
+    )
+
+    rota = models.ForeignKey(
+        Rota,
+        on_delete=models.CASCADE,
+        related_name='vinculos_alunos'
+    )
+
+    tipo_trajeto = models.CharField(
+        max_length=5,
+        choices=TipoTrajeto.choices
+    )
+
+    class Meta:
+        db_table = 'aluno_rota'
+        unique_together = ('aluno', 'rota', 'tipo_trajeto')
+
+    def __str__(self):
+        return f'{self.aluno} - {self.rota} ({self.tipo_trajeto})'
+
+
 # ==========================================
 # PONTOS
 # ==========================================
@@ -159,6 +200,8 @@ class Ponto(models.Model):
     nome_ponto = models.CharField(max_length=40, unique=True)
     rua = models.CharField(max_length=40)
     bairro = models.CharField(max_length=40)
+    numero = models.IntegerField(blank=True, null=True)
+    ordem = models.IntegerField()
 
     latitude = models.FloatField(unique=True)
     longitude = models.FloatField(unique=True)

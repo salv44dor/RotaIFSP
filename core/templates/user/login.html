@@ -14,19 +14,32 @@
 {% block content %}
 
 <div class="container-fluid d-flex justify-content-center align-items-center flex-column flex-grow-1">
-    <div class="mx-0 bg-white rounded p-2 shadow mt-4" style="width: 32rem;">
+    <div class="mx-0 bg-white rounded p-2 shadow mt-4 position-relative" style="width: 32rem;">
         <form method="POST" style="padding: 1.2rem;">
             {% csrf_token %}
             <div class="d-flex flex-grow-1 justify-content-center align-items-center flex-column">
                 <div style="line-height: 0.1;" class="mb-5 text-center">
                     <h1 class="fw-semibold fs-2">Bem-vindo!</h1>
                     <p class="text-body-secondary fs-hint">Faça login para acessar sua conta</p>
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show position-absolute start-50 translate-middle-x" style="top: 90px; width: 90%; z-index: 10; line-height: 1.4;">
+                            <div>
+                                {{ message }}
+                            </div>
+
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="alert"
+                                    aria-label="Fechar">
+                            </button>
+                        </div>
+                    {% endfor %}
                 </div>
 
-                <div class="mb-4 mt-2 col-md-12">
+                <div class="mb-4 mt-3 col-md-12">
                     <label for="user" class="form-label">Login</label>
                     {% comment %} is-invalid {% endcomment %}
-                    <input type="text" class="form-control p-2left" id="user" name="user" placeholder="Login">
+                    <input type="text" class="form-control p-2left" id="user" name="user" placeholder="CPF ou CNH/Matrícula">
                 </div>
                 <div class="col-md-12">
                     <div class="d-flex justify-content-between">
@@ -59,6 +72,9 @@
 
 {% block js %}
 <script src="{% static 'js/login.js ' %}"></script>
+<script>
+    sessionStorage.clear();
+</script>
 {% endblock js %}
 
 

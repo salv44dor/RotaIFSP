@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-    const meuModal = document.getElementById('meuModal');
+    const meuModal = document.getElementById('modalAviso');
 
     meuModal.addEventListener('show.bs.modal', function (event) {
 

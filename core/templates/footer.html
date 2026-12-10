@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block footer %}
+    <div>
+        <div>
+            <a href="{% url 'root' %}" class="navbar-brand d-flex align-items-center gap-2 m-0">
+                <img
+                    src="{% static 'img/rota_icon512.png' %}"
+                    width="60"
+                    height="60"
+                >
+
+                <div class="d-flex flex-column">
+                    <p class="fw-bold p-0 m-0" style="font-size: 30px;">
+                        ROTA <span class="text-success">IFSP</span>
+                    </p>
+                    <p class="text-secondary m-0 p-0">
+                        Conectando você ao seu destino.
+                    </p>
+                </div>
+            </a>
+        </div>
+        <div class="vr"></div>
+    </div>
+{% endblock footer %}
+

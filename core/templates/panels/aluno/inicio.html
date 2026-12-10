@@ -16,8 +16,8 @@
 <div class="col-md-10 p-3">
     <div class="d-flex flex-row justify-content-between gap-3 align-items-end ms-3 mt-1">
         <div class="d-flex justify-content-center align-items-start flex-column">
-            <h1 class="fs-3 p-0 m-0">Olá, {{aluno.nome_completo|title}}!</h1>
-            <p class="text-secondary p-0 m-0">Confira as informações do seu transporte abaixo.</p>
+            <h1 class="fs-3 p-0 m-0">Olá, {{ request.user.perfil_aluno.nome_completo|title }}!</h1>
+            <p class="text-secondary p-0 m-0">Bem-vindo ao Rota IFSP!</p>
         </div>
         <div class="me-2 d-flex flex-row gap-2">
             <i class="bi bi-calendar-fill"></i>
@@ -26,13 +26,15 @@
     </div>
 
     <div class="row g-3 mt-4">
-        <div class="col-12 p-0 shadow rounded-4 overflow-hidden">
-            <img src="{% static 'img/banner.png' %}" class="w-100 d-block" style="height: auto;">
+        <div class="col-md-12">
+            <div class="shadow-sm rounded-4 overflow-hidden">
+                <img src="{% static 'img/banner.png' %}" class="w-100 d-block" style="height: auto;">
+            </div>
         </div>
 
         <!--AVISOS-->
         <div class="col-md-8">
-            <div class="rounded-4 p-0 d-flex flex-column shadow h-100">
+            <div class="rounded-4 p-0 d-flex flex-column shadow-sm h-100">
                 <div class="d-flex flex-row justify-content-between align-items-center m-0 py-2 px-3 w-100">
                     <h4 class="m-0 p-0 fw-semibold fs-5 d-flex align-items-center gap-2">
                         <i class="bi bi-bell-fill text-dark" style="font-size: 22px;"></i>
@@ -43,10 +45,13 @@
                         <i class="bi bi-arrow-right" style="font-size: 20px;"></i>
                     </a>
                 </div>
+                <hr class="m-0 mb-1 mt-0">
                 <div class="d-flex flex-column gap-1 overflow-y-auto w-100 p-0" style="height: 12rem;">
                     {% for aviso in avisos_recentes %}
-                    
-                        <hr class="m-0 mb-1">
+                        {% if not forloop.first %}
+                        <hr class="m-0 mb-1 mt-0">
+                        {% endif %}
+                        
                         <div class="p-0 d-flex flex-row justify-content-between align-items-end w-100">
                             
                             <div class="d-flex flex-row align-items-start">
@@ -105,7 +110,7 @@
         </div>
 
         <div class="col-md-4">
-            <div class="rounded-4 p-0 d-flex flex-column shadow h-100">
+            <div class="rounded-4 p-0 d-flex flex-column shadow-sm h-100">
                 <div class="d-flex flex-row justify-content-between align-items-center m-0 py-2 px-3 w-100">
                     <div class="d-flex align-items-center gap-2">
                         <img src="{% static 'img/svg/clock.svg' %}" width="20px">
@@ -133,7 +138,7 @@
         </div>
 
         <div class="col-12">
-            <div class="rounded-4 p-0 d-flex flex-column shadow h-100">
+            <div class="rounded-4 p-0 d-flex flex-column shadow-sm h-100">
                 <div class="d-flex flex-row justify-content-between align-items-center m-0 py-2 px-3 w-100">
                     <h4 class="m-0 p-0 fw-semibold fs-5 d-flex align-items-center gap-2">
                         <img src="{% static 'img/svg/map.svg' %}" width="20px">
@@ -171,4 +176,3 @@
 
 <script src="{% static 'js/aluno_home.js' %}"></script>
 {% endblock js %}
-

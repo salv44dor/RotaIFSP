@@ -25,12 +25,6 @@ document.addEventListener('DOMContentLoaded', function () {
         const tipo = aviso.dataset.tipo
         const destinatario = aviso.dataset.destinatario
 
-        console.log({
-            tipo: tipo,
-            destinatario: destinatario,
-            imagem: imagensAviso[tipo]
-        })
-
         document.getElementById('modalTitulo').value = titulo
         document.getElementById('modalDescricao').value = descricao
         document.getElementById('modalAutor').textContent = autor
@@ -47,18 +41,25 @@ document.addEventListener('DOMContentLoaded', function () {
 
     });
 
-    const modalDelete = document.getElementById("modalDelete")
+    const modalDelete = document.getElementById("modalDelete");
 
     modalDelete.addEventListener("show.bs.modal", function (event) {
-        const botao = event.relatedTarget
+        const botao = event.relatedTarget;
+
+        const imagemDelete = document.getElementById("imagemDelete");
 
         const idAviso = botao.dataset.id;
-        const tituloAviso = botao.dataset.titulo
+        const tituloAviso = botao.dataset.titulo;
+        const autorAviso = botao.dataset.autor;
+        const tipo = botao.dataset.tipo;
+
+        imagemDelete.src = imagensAviso[tipo];
 
         document.getElementById("deleteTitulo").textContent = tituloAviso;
+        document.getElementById("deleteAutor").textContent = autorAviso;
 
         document.getElementById("formDelete").action =
-            `/avisos/delete/${idAviso}`
+            `/avisos/delete/${idAviso}`;
     });
 
     const tipoCreate = document.getElementById("tipoAvisoCreate");

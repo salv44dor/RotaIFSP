@@ -2,6 +2,10 @@
 {% extends "base.html" %}
 {% load static %}
 
+{% block title %}
+    Rota IFSP - Avisos
+{% endblock title %}
+
 {% block header %}
     {% include "header_aluno.html" %}
 {% endblock header %}
@@ -28,7 +32,7 @@
 
 
         
-        <div class="w-100 d-flex flex-column align-items-stretch gap-2 px-4 py-2 mt-2 mb-3 overflow-y-auto ">
+        <div class="w-100 d-flex flex-column align-items-stretch gap-2 px-4 py-2 mt-3 pb-5 overflow-y-auto ">
 
             {% for aviso in avisos %}
 
@@ -80,7 +84,7 @@
                                 {% endif %}
                             {% endif %}
 
-                            <div class="d-flex flex-column mt-2 gap-2" style="min-width: 0;">
+                            <div class="d-flex flex-column mt-2 gap-2 w-100" style="min-width: 0;">
                                 <div class="p-0">
                                     <h2 style="font-size: 18px;" class="text-break mb-1">
                                         {{ aviso.titulo_aviso|truncatechars:60 }}
@@ -90,11 +94,16 @@
                                         {{ aviso.descricao|truncatechars:220 }}
                                     </p>
                                 </div>
-                                <div class="flex-shrink-0" style="min-width: 100px;">
+                                <div class="flex-shrink-0 d-flex justify-content-between" style="min-width: 100px;">
                                     <p class="text-secondary">
                                         {{ aviso.data_criacao|date:"d/m/Y" }}
                                         -
                                         {{ aviso.autor }}
+                                    </p>
+
+                                    <p class="text-secondary">
+                                        Destinado à
+                                        {{ aviso.tipo_destinatario|lower }}
                                     </p>
                                 </div>
 
@@ -140,8 +149,14 @@
                         <p id="modalDescricao"></p>
                         <hr>
 
-                        <p>Autor: <strong id="modalAutor"></strong></p>
-                        <p>Publicado em: <strong id="modalData"></strong></p>
+                        <div class="d-flex flex-row align-items-center gap-2">
+                            <p>Autor:</p>
+                            <p id="modalAutor" class="form-control form-control-sm"></p>
+                        </div>
+                        <div class="d-flex flex-row align-items-center gap-">
+                            <p style="width: 30%;">Publicado em:</p>
+                            <p id="modalData" class="form-control form-control-sm"></p>
+                        </div>
                     </div>
 
                 </div>
